@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>韓國語學兵生存戰記：？？？部隊的秘密日常 | ROK LINGUIST SURVIVAL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0e1310;
+      --panel-bg: #18221c;
+      --panel-border: #d1fae5;
+      --accent-gold: #fbbf24;
+      --accent-olive: #84cc16;
+      --accent-red: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-dark);
+      color: #f0fdf4;
+      font-family: 'DotGothic16', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(#1f2e24 1px, transparent 1px),
+        radial-gradient(#1f2e24 1px, #0e1310 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    .pixel-box {
+      background-color: var(--panel-bg);
+      border: 4px solid #e2e8f0;
+      box-shadow:
+        0 0 0 4px #080b09,
+        inset 0 0 0 4px #29382f;
+      position: relative;
+    }
+
+    .pixel-box-sm {
+      background-color: #121a15;
+      border: 3px solid #94a3b8;
+      box-shadow: 0 0 0 3px #080b09;
+    }
+
+    .pixel-btn {
+      background-color: #223027;
+      border: 3px solid #cbd5e1;
+      box-shadow: 0 4px 0 #070a08, inset 0 2px 0 rgba(255,255,255,0.16);
+      transition: transform 0.06s steps(2), background-color 0.1s;
+      cursor: pointer;
+    }
+
+    .pixel-btn:hover:not(:disabled) {
+      background-color: #2f4236;
+      border-color: #fbbf24;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #070a08, inset 0 2px 0 rgba(255,255,255,0.25);
+    }
+
+    .pixel-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #070a08;
+    }
+
+    .pixel-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .crt-overlay {
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.24) 50%
+      );
+      background-size: 100% 4px;
+      pointer-events: none;
+    }
+
+    canvas.pixel-art {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      70% { opacity: 1; transform: translateY(-20px) scale(1.08); }
+      100% { opacity: 0; transform: translateY(-32px) scale(0.95); }
+    }
+
+    .stat-popup {
+      animation: floatUp 1.5s steps(8) forwards;
+      pointer-events: none;
+      text-shadow: 2px 2px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+    }
+
+    @keyframes pulseSalute {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 4px #dc2626; }
+      50% { transform: scale(1.03); box-shadow: 0 0 16px 4px #fbbf24; }
+    }
+
+    .salute-alert {
+      animation: pulseSalute 0.45s infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; transform: translateY(0); }
+      50%, 100% { opacity: 0.2; transform: translateY(3px); }
+    }
+    .cursor-blink {
+      animation: blinkCursor 0.8s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-2 sm:p-4">
+
+  <!-- 頂部控制列 -->
+  <header class="w-full max-w-4xl flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-3 h-3 bg-lime-400 border border-white"></span>
+      <h1 class="text-sm sm:text-base font-bold tracking-wider text-amber-300">
+        ROK LINGUIST SURVIVAL <span class="text-slate-300 text-xs sm:text-sm font-normal">| 韓國語學兵生存戰記：？？？部隊</span>
+      </h1>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <!-- 報告演示快速跳轉 -->
+      <div class="relative">
+        <button id="demoMenuBtn" class="pixel-btn px-2.5 py-1 text-xs sm:text-sm text-lime-300 flex items-center gap-1.5">
+          <span>⚡ 報告演示跳轉</span>
+        </button>
+        <div id="demoDropdown" class="hidden absolute right-0 mt-2 w-80 pixel-box p-2.5 z-50 text-xs space-y-1 max-h-[80vh] overflow-y-auto">
+          <div class="text-amber-300 border-b border-slate-600 pb-1 mb-1 font-bold">【簡報展示】直接跳轉各章節場景：</div>
+          <button onclick="jumpToScene('ch1_1')" class="w-full text-left px-2 py-1 hover:bg-slate-700 text-slate-200">▶ Ch1-1：走進訓練所（自動過場）</button>
+          <button onclick="jumpToScene('ch1_2')" class="w-full text-left px-2 py-1 hover:bg-slate-700 text-slate-200">▶ Ch1-2：手臂紋身的同期生</button>
+          <button onclick="jumpToScene('ch2_1')" class="w-full text-left px-2 py-1 hover:bg-slate-700 text-amber-200 font-bold">▶ Ch2-1：？？？部隊直屬先任＆規則 (啟動空白鍵敬禮)</button>
+          <button onclick="jumpToScene('ch2_2')" class="w-full text-left px-2 py-1 hover:bg-slate-700 text-slate-200">▶ Ch2-2：PX 福利社買滿 4 萬韓幣</button>
+          <button onclick="jumpToScene('ch2_3')" class="w-full text-left px-2 py-1 hover:bg-slate-700 text-pink-300">▶ Ch2-3：睡前 7 位先任「誰最醜」死亡題</button>
+          <button onclick="jumpToScene('ch3_1')" class="w-full text-left px-2 py-1 hover:bg-slate-700 text-slate-200">▶ Ch3-1：認識 4 位語學兵同梯</button>
+          <button onclick="jumpToScene('ch3_2')" class="w-full text-left px-2 py-1 hover:bg-slate-700 text-slate-200">▶ Ch3-2：工作時具敏秀突然唱中文歌</button>
+          <button onclick="jumpToScene('ch3_3')" class="w-full text-left px-2 py-1 hover:bg-slate-700 text-slate-200">▶ Ch3-3：便服外出攔截邊走邊吃披薩</button>
+          <button onclick="jumpToScene('ch5_1')" class="w-full text-left px-2 py-1 hover:bg-slate-700 text-cyan-300 font-bold">▶ Ch5-1：第一個後任（6題亂序規則填空）</button>
+          <button onclick="jumpToScene('ch6_1')" class="w-full text-left px-2 py-1 hover:bg-slate-700 text-slate-200">▶ Ch6-1：中文很爛的新軍務員</button>
+          <button onclick="jumpToScene('ch6_2')" class="w-full text-left px-2 py-1 hover:bg-slate-700 text-slate-200">▶ Ch6-2：資深軍務員聊阿里山＆突擊檢查</button>
+          <button onclick="jumpToScene('ch7_1')" class="w-full text-left px-2 py-1 hover:bg-slate-700 text-emerald-300 font-bold">▶ Ch7：恭喜退伍，重獲自由！</button>
+          <div class="border-t border-slate-600 pt-1.5 mt-1">
+            <button onclick="triggerSaluteEvent(true)" class="w-full text-center py-1 bg-amber-900/70 hover:bg-amber-800 border border-amber-400 text-amber-200 font-bold">
+              🫡 立即測試「先任/幹部經過 (按空白鍵)」
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 音效開關 -->
+      <button id="soundToggleBtn" class="pixel-btn px-2.5 py-1 text-xs sm:text-sm text-amber-300">
+        🔊 音效:開
+      </button>
+    </div>
+  </header>
+
+  <!-- 主遊戲機台容器 -->
+  <main class="w-full max-w-4xl pixel-box p-3 sm:p-5 relative">
+
+    <!-- 頂部狀態列：軍階、精神值、薪餉、軍紀評價、空白鍵狀態 -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mb-3 sm:mb-4">
+      <!-- 精神值 SAN -->
+      <div class="pixel-box-sm p-2 relative" id="statCard-sanity">
+        <div class="flex justify-between items-center text-xs mb-1">
+          <span class="text-pink-400">🧠 精神值 (멘탈)</span>
+          <span id="val-sanity" class="font-bold text-white">100/100</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-800 border border-slate-500 p-0.5">
+          <div id="bar-sanity" class="h-full bg-pink-500 transition-all duration-300" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <!-- 軍人薪餉 (KRW) -->
+      <div class="pixel-box-sm p-2 relative" id="statCard-money">
+        <div class="flex justify-between items-center text-xs mb-1">
+          <span class="text-amber-300">💵 軍人月薪</span>
+          <span id="val-money" class="font-bold text-white">₩600,000</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-800 border border-slate-500 p-0.5">
+          <div id="bar-money" class="h-full bg-amber-400 transition-all duration-300" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <!-- 軍紀/人際評價 -->
+      <div class="pixel-box-sm p-2 relative" id="statCard-discipline">
+        <div class="flex justify-between items-center text-xs mb-1">
+          <span class="text-lime-400">🎖️ 軍中評價</span>
+          <span id="val-discipline" class="font-bold text-white">50/100</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-800 border border-slate-500 p-0.5">
+          <div id="bar-discipline" class="h-full bg-lime-400 transition-all duration-300" style="width: 50%;"></div>
+        </div>
+      </div>
+
+      <!-- 軍階與敬禮警戒狀態 -->
+      <div class="pixel-box-sm p-2 flex flex-col justify-center">
+        <div class="flex justify-between items-center text-xs mb-0.5">
+          <span class="text-cyan-300">🪖 目前階級</span>
+          <span id="val-rank" class="font-bold text-amber-300">訓練兵</span>
+        </div>
+        <div id="saluteStatusBadge" class="text-[11px] text-slate-400 truncate">
+          敬禮警戒：尚未入部隊
+        </div>
+      </div>
+    </section>
+
+    <!-- 像素場景視窗 -->
+    <section class="relative w-full aspect-[16/9] max-h-[340px] pixel-box-sm overflow-hidden mb-3 sm:mb-4 bg-[#080b09]">
+      <canvas id="sceneCanvas" class="pixel-art w-full h-full block"></canvas>
+      <div class="crt-overlay absolute inset-0"></div>
+
+      <!-- 左上角章節與地點標籤 -->
+      <div id="locationBadge" class="hidden absolute top-2.5 left-2.5 bg-black/85 border-2 border-white px-2.5 py-1 text-xs sm:text-sm text-amber-300 flex items-center gap-2 z-10">
+        <span id="chapterTag">Chapter 1</span>
+        <span class="text-slate-400">|</span>
+        <span id="locationText">陸軍訓練所</span>
+      </div>
+
+      <!-- 右上角即時提示 Toast -->
+      <div id="toastBanner" class="hidden absolute top-2.5 right-2.5 bg-[#121a15]/95 border-2 border-amber-400 px-3 py-1.5 text-xs sm:text-sm text-amber-200 z-30 shadow-[0_3px_0_#000]">
+      </div>
+
+      <!-- 突發事件：先任 / 幹部經過！(需按空白鍵 QTE 反應) -->
+      <div id="saluteOverlay" class="hidden absolute inset-0 bg-red-950/85 flex flex-col items-center justify-center p-4 text-center z-30">
+        <div class="pixel-box salute-alert p-4 sm:p-5 max-w-md w-full bg-[#1a0a0a] border-amber-400">
+          <div class="text-xs sm:text-sm text-amber-300 font-bold mb-1">⚠️ 突發軍紀反應事件！⚠️</div>
+          <div id="passerbyTypeLabel" class="text-lg sm:text-2xl font-bold text-white mb-2">先任（前輩）經過！</div>
+          <p id="saluteInstructionText" class="text-xs sm:text-sm text-rose-200 mb-3">
+            快按 [空白鍵 SPACE] 大喊：「수고하십니다!!」
+          </p>
+          <!-- 倒數計時條 -->
+          <div class="w-full h-3 bg-slate-900 border border-white p-0.5 mb-3">
+            <div id="saluteTimerBar" class="h-full bg-amber-400 transition-none" style="width: 100%;"></div>
+          </div>
+          <button id="saluteActionBtn" class="pixel-btn w-full py-2.5 text-sm sm:text-base font-bold text-amber-300 bg-red-900 hover:bg-red-800">
+            🫡 [空白鍵 / 點此] 大喊「수고하십니다!」
+          </button>
+        </div>
+      </div>
+
+      <!-- ？？？部隊提示框 -->
+      <div id="unitHintBox" class="hidden absolute bottom-2 left-2 right-2 bg-[#0d1410]/95 border-2 border-amber-400 p-2 sm:p-2.5 z-20 text-xs text-amber-200 whitespace-pre-line leading-relaxed">
+        <div id="unitHintText"></div>
+      </div>
+
+      <!-- 標題畫面覆蓋層 -->
+      <div id="titleOverlay" class="absolute inset-0 bg-[#0b100d]/92 flex flex-col items-center justify-center p-4 text-center z-20">
+        <div class="inline-block px-3 py-1 bg-lime-400/20 border border-lime-400 text-lime-300 text-xs sm:text-sm mb-2">
+          🇰🇷 ROK ARMY LINGUIST ｜ 韓國語學兵軍旅生存模擬
+        </div>
+        <h2 class="text-xl sm:text-3xl md:text-4xl font-bold text-white tracking-wider mb-1.5 drop-shadow-[0_4px_0_#000]">
+          韓國語學兵生存戰記
+        </h2>
+        <p class="text-sm sm:text-lg text-amber-300 mb-3 sm:mb-4 font-bold">
+          — ？？？部隊的秘密日常 (ROK LINGUIST SURVIVAL) —
+        </p>
+        <p class="max-w-xl text-xs sm:text-sm text-slate-300 leading-relaxed mb-4 hidden sm:block">
+          身為韓國語學兵，從走進訓練所遇到手臂刺青的同期生，到分發神祕「？？？部隊」<br>
+          隨時按【空白鍵】向先任喊「수고하십니다」或向幹部敬禮，一路撐到光榮退伍！
+        </p>
+        <button id="startGameBtn" class="pixel-btn px-6 py-3 text-base sm:text-lg font-bold text-lime-300 tracking-wider">
+          ▶ PRESS START 開始入伍報到
+        </button>
+      </div>
+    </section>
+
+    <!-- 經典 JRPG 對話框 -->
+    <section id="dialogueSection" class="pixel-box-sm p-3 sm:p-4 mb-3 sm:mb-4 min-h-[125px] flex flex-col justify-between relative">
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <span id="speakerName" class="inline-block bg-emerald-950 border border-emerald-400 px-2.5 py-0.5 text-xs sm:text-sm text-amber-300 font-bold">
+            系統提示
+          </span>
+          <span id="stepIndicator" class="text-xs text-slate-400">準備入伍</span>
+        </div>
+        <p id="dialogueText" class="text-sm sm:text-base md:text-lg leading-relaxed text-slate-100 whitespace-pre-line">
+          충성！歡迎來到《韓國語學兵生存戰記》！點擊上方「PRESS START」開始入伍。進入？？？部隊後，隨時注意先任或幹部經過，按【空白鍵】敬禮！
+        </p>
+      </div>
+      <div id="nextPrompt" class="hidden self-end text-xs sm:text-sm text-amber-300 cursor-blink mt-1">
+        ▼ 點擊繼續...
+      </div>
+    </section>
+
+    <!-- 選項與互動操作區 -->
+    <section id="choicesContainer" class="space-y-2.5">
+    </section>
+
+  </main>
+
+  <footer class="w-full max-w-4xl mt-3 flex flex-wrap justify-between items-center text-xs text-slate-400 px-1 gap-2">
+    <span>操作提示：進入？？？部隊後，先任/幹部經過請按【空白鍵】敬禮 ｜ 右上角可一鍵跳轉章節</span>
+    <span>ROK LINGUIST SURVIVAL: 16-Bit Pixel Engine</span>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 8-Bit 復古音效引擎
+    // =========================================================================
+    class RetroSoundEngine {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      }
+      playTone(freq, duration = 0.08, type = 'square', vol = 0.07) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+      blip() { this.playTone(520 + Math.random() * 120, 0.03, 'square', 0.025); }
+      select() {
+        this.playTone(587.33, 0.06, 'square', 0.08);
+        setTimeout(() => this.playTone(880, 0.1, 'square', 0.08), 55);
+      }
+      good() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
+          setTimeout(() => this.playTone(n, 0.11, 'triangle', 0.1), i * 65);
+        });
+      }
+      bad() {
+        [311.13, 277.18, 220].forEach((n, i) => {
+          setTimeout(() => this.playTone(n, 0.14, 'sawtooth', 0.08), i * 85);
+        });
+      }
+      alert() {
+        [880, 440, 880].forEach((n, i) => {
+          setTimeout(() => this.playTone(n, 0.08, 'sawtooth', 0.12), i * 90);
+        });
+      }
+    }
+
+    const sfx = new RetroSoundEngine();
+
+    // =========================================================================
+    // 2. 遊戲全域狀態與 DOM 快取
+    // =========================================================================
+    const state = {
+      started: false,
+      currentSceneId: 'ch1_1',
+      canvasScene: 'title',
+      rank: '訓練兵',
+      stats: {
+        sanity: 100,
+        money: 600000,
+        discipline: 50
+      },
+      saluteSystemActive: false,
+      saluteEventActive: false,
+      salutePasserbyType: 'senior', // 'senior' | 'officer'
+      saluteDeadline: 0,
+      saluteDuration: 3600,
+      saluteRaf: null,
+      saluteScheduledTimeout: null,
+      helpedNewCivilian: true,
+      typingTimer: null,
+      fullText: '',
+      isTyping: false
+    };
+
+    const els = {
+      valSanity: document.getElementById('val-sanity'),
+      barSanity: document.getElementById('bar-sanity'),
+      valMoney: document.getElementById('val-money'),
+      barMoney: document.getElementById('bar-money'),
+      valDiscipline: document.getElementById('val-discipline'),
+      barDiscipline: document.getElementById('bar-discipline'),
+      valRank: document.getElementById('val-rank'),
+      saluteStatusBadge: document.getElementById('saluteStatusBadge'),
+      locationBadge: document.getElementById('locationBadge'),
+      chapterTag: document.getElementById('chapterTag'),
+      locationText: document.getElementById('locationText'),
+      toastBanner: document.getElementById('toastBanner'),
+      saluteOverlay: document.getElementById('saluteOverlay'),
+      passerbyTypeLabel: document.getElementById('passerbyTypeLabel'),
+      saluteInstructionText: document.getElementById('saluteInstructionText'),
+      saluteTimerBar: document.getElementById('saluteTimerBar'),
+      saluteActionBtn: document.getElementById('saluteActionBtn'),
+      unitHintBox: document.getElementById('unitHintBox'),
+      unitHintText: document.getElementById('unitHintText'),
+      titleOverlay: document.getElementById('titleOverlay'),
+      startGameBtn: document.getElementById('startGameBtn'),
+      dialogueSection: document.getElementById('dialogueSection'),
+      speakerName: document.getElementById('speakerName'),
+      stepIndicator: document.getElementById('stepIndicator'),
+      dialogueText: document.getElementById('dialogueText'),
+      nextPrompt: document.getElementById('nextPrompt'),
+      choicesContainer: document.getElementById('choicesContainer'),
+      demoMenuBtn: document.getElementById('demoMenuBtn'),
+      demoDropdown: document.getElementById('demoDropdown'),
+      soundToggleBtn: document.getElementById('soundToggleBtn')
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      els.toastBanner.textContent = msg;
+      els.toastBanner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toastBanner.classList.add('hidden'), 2600);
+    }
+
+    function spawnStatPopup(cardId, text, isPositive) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      const pop = document.createElement('div');
+      pop.className = `stat-popup absolute -top-3 right-2 text-xs sm:text-sm font-bold z-30 ${isPositive ? 'text-emerald-300' : 'text-rose-400'}`;
+      pop.textContent = text;
+      card.appendChild(pop);
+      setTimeout(() => pop.remove(), 1500);
+    }
+
+    function updateStatsUI(delta = null) {
+      if (delta) {
+        if (delta.sanity) {
+          state.stats.sanity = Math.max(0, Math.min(100, state.stats.sanity + delta.sanity));
+          spawnStatPopup('statCard-sanity', `${delta.sanity > 0 ? '+' : ''}${delta.sanity}`, delta.sanity > 0);
+        }
+        if (delta.money) {
+          state.stats.money = Math.max(0, state.stats.money + delta.money);
+          spawnStatPopup('statCard-money', `${delta.money > 0 ? '+' : ''}₩${delta.money.toLocaleString()}`, delta.money > 0);
+        }
+        if (delta.discipline) {
+          state.stats.discipline = Math.max(0, Math.min(100, state.stats.discipline + delta.discipline));
+          spawnStatPopup('statCard-discipline', `${delta.discipline > 0 ? '+' : ''}${delta.discipline}`, delta.discipline > 0);
+        }
+      }
+
+      els.valSanity.textContent = `${state.stats.sanity}/100`;
+      els.barSanity.style.width = `${state.stats.sanity}%`;
+
+      els.valMoney.textContent = `₩${state.stats.money.toLocaleString()}`;
+      els.barMoney.style.width = `${Math.min(100, (state.stats.money / 600000) * 100)}%`;
+
+      els.valDiscipline.textContent = `${state.stats.discipline}/100`;
+      els.barDiscipline.style.width = `${state.stats.discipline}%`;
+
+      els.valRank.textContent = state.rank;
+      if (state.saluteSystemActive) {
+        els.saluteStatusBadge.textContent = '敬禮警戒：啟動中 [按空白鍵]';
+        els.saluteStatusBadge.className = 'text-[11px] text-amber-300 font-bold truncate';
+      } else {
+        els.saluteStatusBadge.textContent = '敬禮警戒：尚未入部隊';
+        els.saluteStatusBadge.className = 'text-[11px] text-slate-400 truncate';
+      }
+    }
+
+    function typeWriter(text, onComplete) {
+      clearInterval(state.typingTimer);
+      state.fullText = text;
+      state.isTyping = true;
+      els.nextPrompt.classList.add('hidden');
+      els.dialogueText.textContent = '';
+      let idx = 0;
+
+      state.typingTimer = setInterval(() => {
+        if (idx < text.length) {
+          els.dialogueText.textContent += text[idx];
+          if (idx % 3 === 0) sfx.blip();
+          idx++;
+        } else {
+          finishTyping(onComplete);
+        }
+      }, 20);
+    }
+
+    function finishTyping(onComplete) {
+      clearInterval(state.typingTimer);
+      state.isTyping = false;
+      els.dialogueText.textContent = state.fullText;
+      if (onComplete) onComplete();
+    }
+
+    // =========================================================================
+    // 3. 空白鍵 QTE 敬禮反應系統（從 Chapter 2 進入？？？部隊起隨時觸發）
+    // =========================================================================
+    function scheduleNextSaluteEvent() {
+      clearTimeout(state.saluteScheduledTimeout);
+      if (!state.saluteSystemActive || state.currentSceneId === 'ch7_1') return;
+      const delay = 11000 + Math.random() * 9000;
+      state.saluteScheduledTimeout = setTimeout(() => {
+        if (state.saluteSystemActive && !state.saluteEventActive && state.currentSceneId !== 'ch7_1') {
+          triggerSaluteEvent(false);
+        }
+      }, delay);
+    }
+
+    function triggerSaluteEvent(manualTest = false) {
+      if (state.saluteEventActive) return;
+      if (!state.started) {
+        state.started = true;
+        els.titleOverlay.classList.add('hidden');
+        els.locationBadge.classList.remove('hidden');
+      }
+      state.saluteEventActive = true;
+      state.salutePasserbyType = Math.random() < 0.55 ? 'senior' : 'officer';
+      state.saluteDuration = 3500;
+      state.saluteDeadline = performance.now() + state.saluteDuration;
+
+      sfx.alert();
+      if (state.salutePasserbyType === 'senior') {
+        els.passerbyTypeLabel.textContent = '🫡 先任（前輩）迎面經過！';
+        els.saluteInstructionText.textContent = '快按【空白鍵 SPACE】大喊：「수고하십니다!!」';
+        els.saluteActionBtn.textContent = '🫡 [空白鍵 / 點此] 大喊「수고하십니다!」';
+      } else {
+        els.passerbyTypeLabel.textContent = '⭐ 部隊幹部（軍官）經過！';
+        els.saluteInstructionText.textContent = '快按【空白鍵 SPACE】舉手敬禮：「충성!!」';
+        els.saluteActionBtn.textContent = '🫡 [空白鍵 / 點此] 立正敬禮！';
+      }
+
+      els.saluteOverlay.classList.remove('hidden');
+
+      function updateSaluteTimer(now) {
+        if (!state.saluteEventActive) return;
+        const remaining = Math.max(0, state.saluteDeadline - now);
+        const pct = (remaining / state.saluteDuration) * 100;
+        els.saluteTimerBar.style.width = `${pct}%`;
+
+        if (remaining <= 0) {
+          resolveSaluteEvent(false);
+        } else {
+          state.saluteRaf = requestAnimationFrame(updateSaluteTimer);
+        }
+      }
+      state.saluteRaf = requestAnimationFrame(updateSaluteTimer);
+    }
+
+    function resolveSaluteEvent(success) {
+      if (!state.saluteEventActive) return;
+      state.saluteEventActive = false;
+      cancelAnimationFrame(state.saluteRaf);
+      els.saluteOverlay.classList.add('hidden');
+
+      if (success) {
+        sfx.good();
+        const msg = state.salutePasserbyType === 'senior'
+          ? '🫡 宏亮大喊「수고하십니다！」先任滿意地點點頭！（軍中評價 +3）'
+          : '⭐ 標準立正敬禮！「충성！」幹部回禮肯定！（軍中評價 +4）';
+        updateStatsUI({ discipline: state.salutePasserbyType === 'senior' ? 3 : 4 });
+        showToast(msg);
+      } else {
+        sfx.bad();
+        const msg = state.salutePasserbyType === 'senior'
+          ? '💥 反應太慢沒向先任喊「수고하십니다」！被叫住訓話！（精神值 -8 / 評價 -6）'
+          : '💥 看到幹部竟然沒敬禮！被值星官瞪到發毛！（精神值 -10 / 評價 -8）';
+        updateStatsUI({
+          sanity: state.salutePasserbyType === 'senior' ? -8 : -10,
+          discipline: state.salutePasserbyType === 'senior' ? -6 : -8
+        });
+        showToast(msg);
+      }
+      scheduleNextSaluteEvent();
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && state.saluteEventActive) {
+        e.preventDefault();
+        resolveSaluteEvent(true);
+      }
+    });
+
+    els.saluteActionBtn.addEventListener('click', () => resolveSaluteEvent(true));
+
+    // =========================================================================
+    // 4. Chapter 5 場景1：後任規則填空測驗（6 題完整規則 + 亂序干擾詞庫）
+    // =========================================================================
+    let activeBlankId = 'blank1';
+
+    function renderBlankQuiz() {
+      activeBlankId = 'blank1';
+      // 10 個打亂順序的詞庫提示（包含 6 個正解 + 4 個干擾項）
+      const wordBank = [
+        '18:00',
+        '충성',
+        '07:15',
+        '수고하십니다',
+        '21:00',
+        '敬禮',
+        '13:45～16:45',
+        '17:15',
+        '隔天07:15',
+        '21:45'
+      ];
+
+      els.choicesContainer.innerHTML = `
+        <div class="pixel-box-sm p-3 sm:p-4 space-y-3 text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
+            <span class="text-amber-300 font-bold">📋 ？？？部隊新兵規則考驗（請填入 6 個空格）：</span>
+            <span class="text-cyan-300 text-xs">點擊下方打亂順序的詞庫可自動填入目前空格</span>
+          </div>
+
+          <div class="space-y-2 leading-relaxed text-slate-100">
+            <div>1. 看到任何先任經過時，必須立刻大聲喊：「<input id="blank1" onfocus="activeBlankId='blank1'" type="text" placeholder="(空格1)" class="w-32 bg-slate-900 border-b-2 border-amber-400 px-1.5 py-0.5 text-amber-300 text-center focus:outline-none">」</div>
+            <div>2. 看到部隊幹部經過時，必須立刻立正「<input id="blank2" onfocus="activeBlankId='blank2'" type="text" placeholder="(空格2)" class="w-24 bg-slate-900 border-b-2 border-amber-400 px-1.5 py-0.5 text-amber-300 text-center focus:outline-none">」</div>
+            <div>3. 晝班的上班時間是 <input id="blank3" onfocus="activeBlankId='blank3'" type="text" placeholder="(空格3)" class="w-24 bg-slate-900 border-b-2 border-amber-400 px-1.5 py-0.5 text-amber-300 text-center focus:outline-none"> ～ 17:15</div>
+            <div>4. 晚班的上班時間是 17:15 ～ <input id="blank4" onfocus="activeBlankId='blank4'" type="text" placeholder="(空格4)" class="w-28 bg-slate-900 border-b-2 border-amber-400 px-1.5 py-0.5 text-amber-300 text-center focus:outline-none"></div>
+            <div>5. 晝班的手機使用時間是 <input id="blank5" onfocus="activeBlankId='blank5'" type="text" placeholder="(空格5)" class="w-24 bg-slate-900 border-b-2 border-amber-400 px-1.5 py-0.5 text-amber-300 text-center focus:outline-none"> ～ 21:00</div>
+            <div>6. 初夜班與晚班的手機使用時間都是 <input id="blank6" onfocus="activeBlankId='blank6'" type="text" placeholder="(空格6)" class="w-32 bg-slate-900 border-b-2 border-amber-400 px-1.5 py-0.5 text-amber-300 text-center focus:outline-none"></div>
+          </div>
+
+          <!-- 亂序提示詞庫 -->
+          <div class="pt-2 border-t border-slate-700">
+            <div class="text-xs text-slate-400 mb-1.5">【提示詞庫（順序已打亂，內含干擾選項）】：</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${wordBank.map(w => `
+                <button type="button" onclick="fillBlankWord('${w}')" class="pixel-btn px-2.5 py-1 text-xs text-lime-300">
+                  ${w}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <button type="button" onclick="submitBlankQuiz()" class="pixel-btn w-full py-2.5 text-center font-bold text-amber-300">
+            ✅ 向後任驗收規則答案
+          </button>
+        </div>
+      `;
+    }
+
+    function fillBlankWord(word) {
+      sfx.blip();
+      const ids = ['blank1', 'blank2', 'blank3', 'blank4', 'blank5', 'blank6'];
+      let target = document.getElementById(activeBlankId);
+      if (!target || target.value.trim() !== '') {
+        const nextEmpty = ids.map(id => document.getElementById(id)).find(el => el && el.value.trim() === '');
+        if (nextEmpty) target = nextEmpty;
+      }
+      if (target) {
+        target.value = word;
+        const currIdx = ids.indexOf(target.id);
+        if (currIdx >= 0 && currIdx < ids.length - 1) {
+          activeBlankId = ids[currIdx + 1];
+        }
+      }
+    }
+
+    function submitBlankQuiz() {
+      const v1 = (document.getElementById('blank1')?.value || '').trim();
+      const v2 = (document.getElementById('blank2')?.value || '').trim();
+      const v3 = (document.getElementById('blank3')?.value || '').trim();
+      const v4 = (document.getElementById('blank4')?.value || '').trim();
+      const v5 = (document.getElementById('blank5')?.value || '').trim();
+      const v6 = (document.getElementById('blank6')?.value || '').trim();
+
+      const checks = [
+        v1 === '수고하십니다',
+        v2 === '敬禮' || v2 === '敬礼',
+        v3 === '07:15' || v3 === '7:15',
+        v4 === '隔天07:15' || v4 === '隔天 07:15',
+        v5 === '18:00',
+        v6 === '13:45～16:45' || v6 === '13:45~16:45' || v6 === '13:45-16:45'
+      ];
+      const correctCount = checks.filter(Boolean).length;
+
+      if (correctCount === 6) {
+        sfx.good();
+        updateStatsUI({ sanity: 5, discipline: 15 });
+        showResultAndNext(
+          '後任敬禮（6/6 全對！）',
+          '「충성！是！수고하십니다！」後任被你倒背如流的？？？部隊規則震懾住了，對你這位語學兵前輩佩服得五體投地！（軍中評價 +15 / 精神值 +5）',
+          'ch6_1',
+          '前往 Chapter 6：軍務員報到 ▶'
+        );
+      } else {
+        sfx.bad();
+        updateStatsUI({ sanity: -8, discipline: -5 });
+        showResultAndNext(
+          `後任一臉困惑（答對 ${correctCount}/6 題）`,
+          `你講錯了部分時間與規矩，結果後任記錯在走廊上被先任抓包，連帶你也一起被念了一頓……（正解：수고하십니다 / 敬禮 / 07:15 / 隔天07:15 / 18:00 / 13:45～16:45）`,
+          'ch6_1',
+          '硬著頭皮前往 Chapter 6：軍務員報到 ▶'
+        );
+      }
+    }
+
+    // =========================================================================
+    // 5. 完整章節劇本資料庫 (Chapter 1 ~ Chapter 7)
+    // =========================================================================
+    const SCENES = {
+      ch1_1: {
+        chapter: 'Chapter 1. 訓練所',
+        location: '陸軍訓練所大門',
+        rank: '訓練兵',
+        canvasScene: 'training_gate',
+        speaker: '訓練所助教',
+        text: '你背著簡單的行囊，懷著忐忑不安的心情一步步走進了韓國陸軍訓練所的大門。身後鐵門緩緩關上，為期數週的新兵訓練正式展開……',
+        autoNext: {
+          label: '▶ 繼續前進（無選項過場）',
+          nextId: 'ch1_2'
+        }
+      },
+      ch1_2: {
+        chapter: 'Chapter 1. 訓練所',
+        location: '訓練所新兵生活館',
+        rank: '訓練兵',
+        canvasScene: 'training_barracks',
+        speaker: '訓練所內心獨白',
+        text: '在訓練所裡，你遇到了從韓國各地聚集而來的同期新兵。其中睡在你旁邊床位的男生手臂上有著一大片顯眼的紋身，看起來有點兇……你要主動去認識他嗎？',
+        choices: [
+          {
+            label: 'A. 鼓起勇氣主動去認識他（「안녕！你從哪裡來的？」）',
+            hint: '訓練所結束時精神值只會 -10（其實他人超好！）',
+            action: () => {
+              sfx.good();
+              updateStatsUI({ sanity: -10, discipline: 8 });
+              showResultAndNext(
+                '手臂有紋身的同期生',
+                '沒想到他其實人超級好！訓練所期間他不僅常常幫你整理內務，還把偷偷藏的巧克力分你吃，讓你在訓練所結束時精神值只減少了 10 點！',
+                'ch2_1',
+                '結訓分發！前往 Chapter 2：？？？部隊 ▶'
+              );
+            }
+          },
+          {
+            label: 'B. 覺得他看起來不好惹，決定保持距離不要認識他',
+            hint: '訓練所結束時精神值 -20',
+            action: () => {
+              sfx.bad();
+              updateStatsUI({ sanity: -20 });
+              showResultAndNext(
+                '訓練所結訓日',
+                '整個新兵訓練期間你都獨自一人默默硬撐，錯過了交到好戰友的機會。直到結訓那天你才發現他其實是個超熱心的大好人，訓練所結束時精神值足足減了 20 點……',
+                'ch2_1',
+                '結訓分發！前往 Chapter 2：？？？部隊 ▶'
+              );
+            }
+          }
+        ]
+      },
+      ch2_1: {
+        chapter: 'Chapter 2. ？？？部隊',
+        location: '？？？部隊營區走廊',
+        rank: '二等兵（語學兵）',
+        canvasScene: 'secret_unit',
+        activateSalute: true,
+        unitHint: '💡 提示1：韓國軍隊階級制度非常嚴謹，請小心！\n💡 提示2：先任為比較早進來的前輩，相反則為後任。從現在起隨時可能有先任或幹部經過，請按【空白鍵】喊「수고하십니다」或敬禮！',
+        speaker: '直屬先任（一位陸軍、一位海軍）',
+        text: '你被分發到了神祕的「？？？部隊」！兩位直屬先任（一位是陸軍，另一位是海軍）把你叫到面前，嚴肅地講解？？？部隊的鐵則：\n1. 看到任何先任都要大聲說 "수고하십니다"\n2. 看到幹部要敬禮\n3. 上班時間：(1)晝班 07:15～17:15 (2)初夜班 17:15～21:45 (3)晚班 17:15～隔天07:15\n4. 手機使用時間：(1)晝班 18:00～21:00 (2)初夜班 13:45～16:45 (3)晚班 13:45～16:45',
+        autoNext: {
+          label: '▶ 「충성！全部記住了！」（無選項過場，繼續前往 PX）',
+          nextId: 'ch2_2'
+        }
+      },
+      ch2_2: {
+        chapter: 'Chapter 2. ？？？部隊',
+        location: '？？？部隊 PX 福利社',
+        rank: '二等兵（語學兵）',
+        canvasScene: 'px_store',
+        speaker: '直屬先任',
+        text: '講解完規則後，直屬先任帶你來到部隊裡的 PX（軍中福利社），笑著拍拍你的肩膀說：「新兵剛來，今天去 PX 至少要買滿 4 萬韓幣才行喔！」',
+        choices: [
+          {
+            label: 'A. 買少於 4 萬韓幣（只拿了幾包零食和飲料去結帳）',
+            hint: '月薪 -₩25,000 ｜ 精神值 -15 ｜ 軍中評價 -10',
+            action: () => {
+              sfx.bad();
+              updateStatsUI({ money: -25000, sanity: -15, discipline: -10 });
+              showResultAndNext(
+                '直屬先任',
+                '「야… 叫你買滿 4 萬怎麼才買這一點？」先任雖然沒發飆，但空氣瞬間降到冰點，回去後被唸了好一陣子不懂軍中人情世故……',
+                'ch2_3',
+                '進入晚上就寢時間：Chapter 2 場景 3 ▶'
+              );
+            }
+          },
+          {
+            label: 'B. 買超過 4 萬韓幣（零食、冷凍食品、飲料裝滿整籃請生活館先任吃）',
+            hint: '月薪 -₩45,000 ｜ 精神值 +5 ｜ 軍中評價 +12',
+            action: () => {
+              sfx.good();
+              updateStatsUI({ money: -45000, sanity: 5, discipline: 12 });
+              showResultAndNext(
+                '直屬先任',
+                '「오～ 這小子很有眼力見嘛！」回到生活館大家一起分食冷凍炸雞，你立刻獲得了？？？部隊先任們的初步認可！',
+                'ch2_3',
+                '進入晚上就寢時間：Chapter 2 場景 3 ▶'
+              );
+            }
+          }
+        ]
+      },
+      ch2_3: {
+        chapter: 'Chapter 2. ？？？部隊',
+        location: '？？？部隊生活館（就寢前）',
+        rank: '二等兵（語學兵）',
+        canvasScene: 'barracks_night',
+        speaker: '生活館的 7 位先任',
+        text: '晚上睡覺前，同一個生活館裡的 7 位先任全部排排坐進行自我介紹，接著齊聲盯著你：「新兵！現在從我們 7 個人裡面，挑出你覺得最醜的一個！」（經典軍隊死亡生存題！）',
+        choices: [
+          {
+            label: 'A. 實話實說，直接指著長相最普通的那位先任：「報告！我覺得是您！」',
+            hint: '精神值 -25 ｜ 軍中評價 -15（慘遭集體盯上）',
+            action: () => {
+              sfx.bad();
+              updateStatsUI({ sanity: -25, discipline: -15 });
+              showResultAndNext(
+                '被指到的先任 ＆ 全體生活館',
+                '「뭐?! 你再說一次看看？！」全場爆笑之餘，那位先任記仇記了整整三個月，你每天晚上鋪床都提心吊膽……',
+                'ch3_1',
+                '熬過新兵期！前往 Chapter 3：認識同梯 ▶'
+              );
+            }
+          },
+          {
+            label: 'B. 隨便指著生活館裡公認最帥的先任：「報告！我覺得您最醜！」',
+            hint: '精神值 +5 ｜ 軍中評價 +12（求生欲點滿的標準答案）',
+            action: () => {
+              sfx.good();
+              updateStatsUI({ sanity: 5, discipline: 12 });
+              showResultAndNext(
+                '全體 7 位先任',
+                '「ㅋㅋㅋㅋ 這小子很會做人嘛！連最帥的都敢點！」大家哈哈大笑放你一馬，完美化解？？？部隊第一晚的生存危機！',
+                'ch3_1',
+                '熬過新兵期！前往 Chapter 3：認識同梯 ▶'
+              );
+            }
+          },
+          {
+            label: 'C. 指著兵長（最高階先任）：「報告！因為您氣場太強讓人不敢直視！」',
+            hint: '精神值 +8 ｜ 軍中評價 +15',
+            action: () => {
+              sfx.good();
+              updateStatsUI({ sanity: 8, discipline: 15 });
+              showResultAndNext(
+                '生活館兵長',
+                '兵長嘴角忍不住上揚：「這語學兵嘴巴真甜，好了，全部熄燈睡覺！」你順利度過驚險的第一夜。',
+                'ch3_1',
+                '熬過新兵期！前往 Chapter 3：認識同梯 ▶'
+              );
+            }
+          }
+        ]
+      },
+      ch3_1: {
+        chapter: 'Chapter 3. 同梯',
+        location: '？？？部隊語學兵辦公室',
+        rank: '一等兵（語學兵）',
+        canvasScene: 'office_peers',
+        speaker: '語學兵同梯 4 人組',
+        text: '你在？？？部隊認識了 4 位一起共患難的語學兵同梯：\n(1) 具敏秀：中文語學兵，28歲，在北京住20年，醫生（有時會突然唱起中文歌，能背誦共產黨宣言，趨近於大陸人）\n(2) 許英俊：俄羅斯語語學兵，22歲，在韓國住22年，大學生（有點GAY，有潔癖）\n(3) 梁敏哲：中文語學兵，22歲，在大連住20年，大學生（趨近於大陸人）\n(4) 金東賢：日語語學兵，21歲，在韓國住21年，大學生（母單）',
+        autoNext: {
+          label: '▶ 和同梯們一起開始日常勤務 ▶',
+          nextId: 'ch3_2'
+        }
+      },
+      ch3_2: {
+        chapter: 'Chapter 3. 同梯',
+        location: '？？？部隊情報翻譯室（電腦前）',
+        rank: '一等兵（語學兵）',
+        canvasScene: 'office_singing',
+        speaker: '具敏秀（28歲，北京住20年的醫生）',
+        text: '大家正安靜地坐在電腦前處理翻譯工作時，旁邊的具敏秀突然忘我地大聲唱起中文歌，甚至差點接下去背誦《共產黨宣言》！在？？？部隊裡這麼大聲太危險了，你該怎麼辦？',
+        choices: [
+          {
+            label: 'A. 試著在桌子底下踢他、小聲阻止他別再唱了',
+            hint: '精神值 -5 ｜ 就算阻止也沒辦法！',
+            action: () => {
+              sfx.blip();
+              updateStatsUI({ sanity: -5 });
+              showResultAndNext(
+                '具敏秀',
+                '你拼命打暗號阻止他，但具敏秀完全沉浸在 Beijing 記憶裡，根本停不下來，依舊把整段副歌清唱完畢……（即便選擇阻止也沒辦法！）',
+                'ch3_3',
+                '下班休假！前往 Chapter 3 場景 3：外出聚餐 ▶'
+              );
+            }
+          },
+          {
+            label: 'B. 放棄治療，默默戴上耳機讓他自己唱',
+            hint: '精神值 -2',
+            action: () => {
+              sfx.blip();
+              updateStatsUI({ sanity: -2 });
+              showResultAndNext(
+                '語學兵辦公室日常',
+                '許英俊皺著眉擦拭鍵盤，梁敏哲在旁邊默默點頭打拍子，具敏秀唱完後心滿意足地繼續打字。',
+                'ch3_3',
+                '下班休假！前往 Chapter 3 場景 3：外出聚餐 ▶'
+              );
+            }
+          },
+          {
+            label: 'C. 在旁邊壓低聲音跟他一起合唱中文歌！',
+            hint: '精神值 +8 ｜ 同梯感情升溫',
+            action: () => {
+              sfx.good();
+              updateStatsUI({ sanity: 8, discipline: 4 });
+              showResultAndNext(
+                '具敏秀 ＆ 梁敏哲',
+                '具敏秀眼睛一亮，跟梁敏哲三個人在電腦前上演小型中文 KTV，工作壓力瞬間釋放了不少！',
+                'ch3_3',
+                '下班休假！前往 Chapter 3 場景 3：外出聚餐 ▶'
+              );
+            }
+          }
+        ]
+      },
+      ch3_3: {
+        chapter: 'Chapter 3. 同梯',
+        location: '部隊外街頭（外出聚餐回程）',
+        rank: '一等兵（語學兵）',
+        canvasScene: 'street_pizza',
+        speaker: '微醺的具敏秀',
+        text: '難得獲准外出，大家換上便服一起去外面大口喝酒聚餐！在準備返回？？？部隊的路上，微醺的具敏秀突然買了一盒披薩，還說要在路上邊走邊吃（部隊規定既不能帶食物回去吃，在路上邊走邊吃也超不妥），快想辦法阻止他！',
+        choices: [
+          {
+            label: 'A. 「敏秀哥！我們部隊不能帶食物回去吃，在店門口座位趁熱吃完再走吧！」',
+            hint: '精神值 +5 ｜ 成功阻止！',
+            action: () => {
+              sfx.good();
+              updateStatsUI({ sanity: 5, discipline: 6 });
+              showResultAndNext(
+                '同梯全體（便服外出中）',
+                '具敏秀一聽「不能帶回營區」，立刻清醒了一半！大家一起坐在店門口把披薩分食光光再回部隊，完美化解危機！',
+                'ch5_1',
+                '時間快轉！晉升上兵，迎接 Chapter 5：第一個後任 ▶'
+              );
+            }
+          },
+          {
+            label: 'B. 「哥，我們穿便服在路上邊走邊吃太顯眼了，去旁邊公園長椅坐著分完再回營區！」',
+            hint: '精神值 +4 ｜ 成功阻止！',
+            action: () => {
+              sfx.good();
+              updateStatsUI({ sanity: 4, discipline: 5 });
+              showResultAndNext(
+                '許英俊 ＆ 金東賢',
+                '有潔癖的許英俊立刻遞出濕紙巾，大家在公園長椅快速解決掉不能帶回部隊的披薩，準時安全返營！',
+                'ch5_1',
+                '時間快轉！晉升上兵，迎接 Chapter 5：第一個後任 ▶'
+              );
+            }
+          },
+          {
+            label: 'C. 「裡面有北京道地口味喔！現在坐下來吃才不會冷掉！」',
+            hint: '精神值 +6 ｜ 成功轉移注意力！',
+            action: () => {
+              sfx.good();
+              updateStatsUI({ sanity: 6, discipline: 5 });
+              showResultAndNext(
+                '具敏秀',
+                '具敏秀一聽到家鄉口味立刻停下腳步：「對！趁熱吃才道地！」大家在營區大門前全部吃完才進去。',
+                'ch5_1',
+                '時間快轉！晉升上兵，迎接 Chapter 5：第一個後任 ▶'
+              );
+            }
+          }
+        ]
+      },
+      ch5_1: {
+        chapter: 'Chapter 5. 後任',
+        location: '？？？部隊生活館',
+        rank: '上等兵（先任）',
+        canvasScene: 'junior_teach',
+        type: 'blank_quiz',
+        speaker: '剛分發進來的第一個後任',
+        text: '恭喜你晉升並得到了第一個後任！現在輪到你扮演先任的角色，請把？？？部隊的規矩與上下班、手機使用時間完整教導給他（請完成下方 6 個空格測驗）：'
+      },
+      ch6_1: {
+        chapter: 'Chapter 6. 軍務員',
+        location: '？？？部隊翻譯辦公室',
+        rank: '兵長（語學兵）',
+        canvasScene: 'civilian_office',
+        speaker: '專長為中文的新軍務員',
+        text: '辦公室來了一個新的軍務員（文職人員），聽說他的專長是中文，但在實際工作時，你發現他的中文其實很爛，翻譯文件裡錯字過多！你會怎麼做？',
+        choices: [
+          {
+            label: 'A. 幫助且有禮貌（「前輩，這邊有幾個中文用字我幫您順一下會更自然！」）',
+            hint: '精神值 -5 ｜ 軍中評價 +15 ｜ 觸發和平路線',
+            action: () => {
+              sfx.good();
+              state.helpedNewCivilian = true;
+              updateStatsUI({ sanity: -5, discipline: 15 });
+              showResultAndNext(
+                '新軍務員',
+                '「哎呀，太感謝你了！我剛來很多中文專有名詞還不熟！」你禮貌地幫他把錯字全部訂正完畢，對方對你感激不盡。',
+                'ch6_2',
+                '繼續工作：Chapter 6 場景 2（資深軍務員來訪） ▶'
+              );
+            }
+          },
+          {
+            label: 'B. 幫助但沒禮貌（「不是，你這中文錯字也太多了吧？這樣也能當中文專長？」）',
+            hint: '精神值 +2 ｜ 軍中評價 -8 ｜ 文件有改好但氣氛尷尬',
+            action: () => {
+              sfx.blip();
+              state.helpedNewCivilian = true;
+              updateStatsUI({ sanity: 2, discipline: -8 });
+              showResultAndNext(
+                '新軍務員',
+                '新軍務員臉色一陣青一陣白，雖然錯字最後還是被你改掉了，但辦公室氣氛變得非常尷尬……',
+                'ch6_2',
+                '繼續工作：Chapter 6 場景 2（資深軍務員來訪） ▶'
+              );
+            }
+          },
+          {
+            label: 'C. 不去幫助（心想不關我的事，放著他自己慢慢打錯字）',
+            hint: '精神值 +5 ｜ 埋下後續危機伏筆！',
+            action: () => {
+              sfx.bad();
+              state.helpedNewCivilian = false;
+              updateStatsUI({ sanity: 5, discipline: -5 });
+              showResultAndNext(
+                '語學兵辦公室',
+                '你選擇袖手旁觀，看著新軍務員把充滿錯字的中文報告存檔送出……',
+                'ch6_2',
+                '繼續工作：Chapter 6 場景 2（資深軍務員來訪） ▶'
+              );
+            }
+          }
+        ]
+      },
+      ch6_2: {
+        chapter: 'Chapter 6. 軍務員',
+        location: '？？？部隊辦公室',
+        rank: '兵長（語學兵）',
+        canvasScene: 'senior_civilian',
+        speaker: '較資深的軍務員',
+        text: '這時，一位較資深的軍務員端著咖啡過來跟你聊天，開心地聊起他之前去台灣「阿里山」旅遊看日出的故事。聊到一半，他突然想到旁邊有新的軍務員，轉頭走過去看一下他打的內容……',
+        dynamicResolve: true
+      },
+      ch7_1: {
+        chapter: 'Chapter 7. 光榮退伍',
+        location: '？？？部隊大門外（自由的天空）',
+        rank: '予備役（光榮退伍！）',
+        canvasScene: 'discharge',
+        speaker: '系統總結算',
+        text: '恭喜你退伍，得到了自由！\n從走進訓練所認識手臂刺青的同期，到？？？部隊每天對先任大喊「수고하십니다」、和具敏秀等語學兵同梯並肩作戰、教導後任並協助軍務員，你終於順利熬過一切，重獲自由！'
+      }
+    };
+
+    function showResultAndNext(speaker, resultText, nextSceneId, nextBtnLabel) {
+      els.speakerName.textContent = speaker;
+      els.choicesContainer.innerHTML = '';
+      typeWriter(resultText, () => {
+        els.nextPrompt.classList.remove('hidden');
+        const btn = document.createElement('button');
+        btn.className = 'pixel-btn w-full py-3 text-center text-sm sm:text-base font-bold text-lime-300';
+        btn.textContent = nextBtnLabel;
+        btn.onclick = () => {
+          sfx.select();
+          loadScene(nextSceneId);
+        };
+        els.choicesContainer.appendChild(btn);
+      });
+    }
+
+    function loadScene(sceneId) {
+      state.currentSceneId = sceneId;
+      const sc = SCENES[sceneId];
+      if (!sc) return;
+
+      state.canvasScene = sc.canvasScene;
+      if (sc.rank) state.rank = sc.rank;
+
+      // 只要跳轉到 Chapter 2 之後的場景，自動啟動空白鍵敬禮系統
+      if (sc.activateSalute || ['ch2_1', 'ch2_2', 'ch2_3', 'ch3_1', 'ch3_2', 'ch3_3', 'ch5_1', 'ch6_1', 'ch6_2'].includes(sceneId)) {
+        if (!state.saluteSystemActive) {
+          state.saluteSystemActive = true;
+          scheduleNextSaluteEvent();
+        }
+      } else {
+        state.saluteSystemActive = false;
+        clearTimeout(state.saluteScheduledTimeout);
+      }
+
+      if (sceneId === 'ch7_1') {
+        state.saluteSystemActive = false;
+        clearTimeout(state.saluteScheduledTimeout);
+        sfx.good();
+      }
+
+      updateStatsUI();
+
+      els.locationBadge.classList.remove('hidden');
+      els.chapterTag.textContent = sc.chapter;
+      els.locationText.textContent = sc.location;
+      els.speakerName.textContent = sc.speaker;
+      els.stepIndicator.textContent = sc.chapter;
+      els.choicesContainer.innerHTML = '';
+
+      if (sc.unitHint) {
+        els.unitHintText.textContent = sc.unitHint;
+        els.unitHintBox.classList.remove('hidden');
+      } else {
+        els.unitHintBox.classList.add('hidden');
+      }
+
+      typeWriter(sc.text, () => {
+        if (sc.autoNext) {
+          els.nextPrompt.classList.remove('hidden');
+          const btn = document.createElement('button');
+          btn.className = 'pixel-btn w-full py-3 text-center text-sm sm:text-base font-bold text-amber-300';
+          btn.textContent = sc.autoNext.label;
+          btn.onclick = () => {
+            sfx.select();
+            loadScene(sc.autoNext.nextId);
+          };
+          els.choicesContainer.appendChild(btn);
+        } else if (sc.type === 'blank_quiz') {
+          renderBlankQuiz();
+        } else if (sc.dynamicResolve) {
+          // Chapter 6 場景 2：依據前面是否幫助新軍務員決定和平或生氣分支
+          const btn = document.createElement('button');
+          btn.className = 'pixel-btn w-full py-3 text-center text-sm sm:text-base font-bold text-cyan-300';
+          btn.textContent = '▶ 查看資深軍務員檢查螢幕的反應……';
+          btn.onclick = () => {
+            if (state.helpedNewCivilian) {
+              sfx.good();
+              updateStatsUI({ sanity: 8, discipline: 12 });
+              showResultAndNext(
+                '較資深的軍務員（和平度過！）',
+                '資深軍務員看了看螢幕點頭稱讚：「嗯！剛來就能把中文打得這麼通順，很不錯嘛！」因為你前面有幫忙改掉錯字，整個辦公室和平度過，資深軍務員還請你喝了咖啡！',
+                'ch7_1',
+                '🎉 迎向軍旅終點：Chapter 7 光榮退伍！ ▶'
+              );
+            } else {
+              sfx.bad();
+              updateStatsUI({ sanity: -20, discipline: -15 });
+              showResultAndNext(
+                '較資深的軍務員（開始生氣！）',
+                '資深軍務員看著滿螢幕的中文錯字眉頭緊鎖，當場開始生氣大罵：「這寫的是什麼東西！旁邊語學兵怎麼也沒有幫忙看一下？！」整個辦公室低氣壓籠罩，你也被連帶訓了一頓……',
+                'ch7_1',
+                '😮‍💨 撐過低氣壓：前往 Chapter 7 光榮退伍！ ▶'
+              );
+            }
+          };
+          els.choicesContainer.appendChild(btn);
+        } else if (sceneId === 'ch7_1') {
+          els.choicesContainer.innerHTML = `
+            <div class="pixel-box-sm p-3 text-xs sm:text-sm text-emerald-300 flex flex-wrap justify-between gap-2">
+              <span>最終階級：${state.rank}</span>
+              <span>剩餘精神值：${state.stats.sanity}/100</span>
+              <span>軍中評價：${state.stats.discipline}/100</span>
+              <span>退伍存款：₩${state.stats.money.toLocaleString()}</span>
+            </div>
+            <button onclick="startGame()" class="pixel-btn w-full py-3 text-center text-sm sm:text-base font-bold text-amber-300">
+              🔄 重新入伍體驗（再玩一次）
+            </button>
+          `;
+        } else if (sc.choices) {
+          sc.choices.forEach((c) => {
+            const btn = document.createElement('button');
+            btn.className = 'pixel-btn w-full text-left p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5';
+            btn.innerHTML = `
+              <span class="text-sm sm:text-base font-bold text-slate-100">${c.label}</span>
+              <span class="text-xs text-amber-300 bg-black/45 px-2 py-0.5 border border-slate-600 shrink-0">${c.hint}</span>
+            `;
+            btn.onclick = () => c.action();
+            els.choicesContainer.appendChild(btn);
+          });
+        }
+      });
+    }
+
+    function startGame() {
+      sfx.select();
+      state.started = true;
+      state.rank = '訓練兵';
+      state.stats = { sanity: 100, money: 600000, discipline: 50 };
+      state.helpedNewCivilian = true;
+      els.titleOverlay.classList.add('hidden');
+      loadScene('ch1_1');
+    }
+
+    function jumpToScene(id) {
+      els.demoDropdown.classList.add('hidden');
+      if (!state.started) {
+        state.started = true;
+        els.titleOverlay.classList.add('hidden');
+      }
+      loadScene(id);
+    }
+
+    els.startGameBtn.addEventListener('click', startGame);
+    els.demoMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      els.demoDropdown.classList.toggle('hidden');
+    });
+    document.addEventListener('click', (e) => {
+      if (!els.demoDropdown.contains(e.target) && e.target !== els.demoMenuBtn) {
+        els.demoDropdown.classList.add('hidden');
+      }
+    });
+    els.soundToggleBtn.addEventListener('click', () => {
+      sfx.enabled = !sfx.enabled;
+      els.soundToggleBtn.textContent = sfx.enabled ? '🔊 音效:開' : '🔇 音效:關';
+      if (sfx.enabled) sfx.select();
+    });
+
+    // =========================================================================
+    // 6. 16-Bit 像素軍事與便服場景繪圖引擎
+    // =========================================================================
+    const canvas = document.getElementById('sceneCanvas');
+    const ctx = canvas.getContext('2d');
+    const PW = 240;
+    const PH = 135;
+    canvas.width = PW;
+    canvas.height = PH;
+    let frame = 0;
+
+    function pxRect(x, y, w, h, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
+    }
+
+    // 繪製韓國軍人 / 便服角色
+    function drawSoldier(x, y, dir = 'right', uniform = 'rok_army', bob = 0, tattoo = false) {
+      const by = y + bob;
+      pxRect(x - 6, y + 18, 14, 3, 'rgba(0,0,0,0.45)');
+      // 褲子與軍靴
+      const pantsColor = uniform === 'casual_blue' ? '#1e293b' : uniform === 'casual_red' ? '#334155' : uniform === 'navy' ? '#1e3a8a' : '#365314';
+      pxRect(x - 4, by + 12, 4, 6, pantsColor);
+      pxRect(x + 2, by + 12, 4, 6, pantsColor);
+      pxRect(x - 5, by + 17, 5, 2, '#090d16');
+      pxRect(x + 2, by + 17, 5, 2, '#090d16');
+
+      // 上衣（軍服 / 海軍服 / 便服）
+      let topColor = '#4d7c0f';
+      if (uniform === 'navy') topColor = '#1d4ed8';
+      else if (uniform === 'civilian') topColor = '#e2e8f0';
+      else if (uniform === 'casual_blue') topColor = '#0284c7';
+      else if (uniform === 'casual_red') topColor = '#dc2626';
+
+      pxRect(x - 6, by + 3, 14, 10, topColor);
+      if (uniform === 'rok_army') {
+        pxRect(x - 3, by + 5, 3, 3, '#365314');
+        pxRect(x + 2, by + 7, 4, 3, '#1a2e05');
+      }
+      // 手臂刺青細節
+      if (tattoo) {
+        pxRect(x - 8, by + 5, 2, 6, '#1e293b');
+        pxRect(x + 8, by + 5, 2, 6, '#1e293b');
+      }
+
+      // 頭部與平頭/短髮
+      pxRect(x - 5, by - 7, 12, 10, '#fde68a');
+      pxRect(x - 5, by - 9, 12, 3, '#18181b');
+      const eyeX = dir === 'right' ? x + 1 : x - 3;
+      pxRect(eyeX, by - 4, 2, 2, '#0f172a');
+      pxRect(eyeX + 4, by - 4, 2, 2, '#0f172a');
+    }
+
+    function renderScene() {
+      frame++;
+      const bob = (frame % 36 < 18) ? 0 : 1;
+      const s = state.canvasScene;
+      ctx.clearRect(0, 0, PW, PH);
+
+      if (s === 'title' || s === 'training_gate') {
+        pxRect(0, 0, PW, PH, '#1e293b');
+        pxRect(0, 84, PW, 51, '#334155');
+        // 訓練所大門石柱與鐵柵欄
+        pxRect(36, 26, 20, 58, '#64748b');
+        pxRect(184, 26, 20, 58, '#64748b');
+        pxRect(56, 36, 128, 4, '#94a3b8');
+        for (let gx = 64; gx < 180; gx += 12) {
+          pxRect(gx, 36, 2, 48, '#475569');
+        }
+        drawSoldier(116, 76, 'right', 'rok_army', bob);
+      } else if (s === 'training_barracks' || s === 'barracks_night' || s === 'junior_teach') {
+        pxRect(0, 0, PW, PH, s === 'barracks_night' ? '#090d16' : '#1f2937');
+        pxRect(0, 86, PW, 49, '#374151');
+        // 軍用上下舖鐵床
+        pxRect(18, 28, 54, 58, '#4b5563');
+        pxRect(22, 46, 46, 5, '#15803d');
+        pxRect(22, 72, 46, 5, '#15803d');
+        drawSoldier(96, 78, 'right', 'rok_army', bob);
+        drawSoldier(146, 78, 'left', 'rok_army', 1 - bob, s === 'training_barracks');
+      } else if (s === 'secret_unit') {
+        pxRect(0, 0, PW, PH, '#0f172a');
+        pxRect(0, 86, PW, 49, '#1e293b');
+        // ？？？機密牌匾
+        pxRect(84, 18, 72, 18, '#7f1d1d');
+        pxRect(96, 24, 48, 6, '#fbbf24');
+        drawSoldier(76, 78, 'right', 'rok_army', bob);
+        drawSoldier(134, 78, 'left', 'rok_army', 0);
+        drawSoldier(164, 78, 'left', 'navy', 1 - bob);
+      } else if (s === 'px_store') {
+        pxRect(0, 0, PW, PH, '#1e1b4b');
+        pxRect(0, 86, PW, 49, '#312e81');
+        // PX 貨架與零食
+        pxRect(24, 22, 86, 64, '#334155');
+        pxRect(28, 32, 78, 6, '#f59e0b');
+        pxRect(28, 50, 78, 6, '#ef4444');
+        pxRect(28, 68, 78, 6, '#22c55e');
+        drawSoldier(132, 78, 'left', 'rok_army', bob);
+        drawSoldier(166, 78, 'left', 'rok_army', 1 - bob);
+      } else if (s === 'office_peers' || s === 'office_singing' || s === 'civilian_office' || s === 'senior_civilian') {
+        pxRect(0, 0, PW, PH, '#1e293b');
+        pxRect(0, 88, PW, 47, '#334155');
+        // 電腦桌與螢幕
+        pxRect(42, 68, 156, 20, '#78350f');
+        pxRect(64, 52, 24, 16, '#38bdf8');
+        pxRect(142, 52, 24, 16, '#38bdf8');
+        drawSoldier(76, 76, 'right', 'rok_army', bob);
+        if (s === 'civilian_office' || s === 'senior_civilian') {
+          drawSoldier(154, 76, 'left', 'civilian', 1 - bob);
+        } else {
+          drawSoldier(154, 76, 'left', 'rok_army', 1 - bob);
+        }
+        // 具敏秀唱歌音符特效
+        if (s === 'office_singing') {
+          const ny = 42 - (frame % 16) / 4;
+          pxRect(156, ny, 4, 4, '#fbbf24');
+          pxRect(164, ny - 4, 4, 4, '#f472b6');
+        }
+      } else if (s === 'street_pizza') {
+        // 便服外出街頭 + 披薩盒
+        pxRect(0, 0, PW, PH, '#090d16');
+        pxRect(0, 86, PW, 49, '#1f2937');
+        // 街燈與商店招牌
+        pxRect(30, 20, 4, 66, '#64748b');
+        pxRect(24, 18, 16, 6, '#fef08a');
+        pxRect(160, 28, 56, 20, '#b91c1c');
+        // 穿便服的同梯與手中披薩盒
+        drawSoldier(94, 78, 'right', 'casual_blue', bob);
+        drawSoldier(134, 78, 'left', 'casual_red', 1 - bob);
+        pxRect(118, 82, 12, 4, '#fcd34d'); // 披薩盒
+      } else {
+        // Chapter 7 光榮退伍晴空
+        pxRect(0, 0, PW, PH, '#38bdf8');
+        pxRect(0, 86, PW, 49, '#4ade80');
+        pxRect(184, 16, 22, 22, '#facc15');
+        drawSoldier(116, 78, 'right', 'rok_army', bob);
+      }
+
+      requestAnimationFrame(renderScene);
+    }
+
+    updateStatsUI();
+    renderScene();
+  </script>
+</body>
+</html>
